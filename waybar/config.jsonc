@@ -1,0 +1,152 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  // "spacing": 4,
+  "modules-left": [
+    "hyprland/workspaces",  "custom/separator",
+    "hyprland/window"
+  ],
+  "modules-right": [
+    "tray",             "custom/separator",
+    "cpu",              "custom/separator",
+    "temperature",      "custom/separator",
+    "memory",           "custom/separator",
+    "bluetooth",        "custom/separator",
+    "network",          "custom/separator",
+    "pulseaudio",       "custom/separator",
+    "battery",          "custom/separator",
+    "clock",            "custom/separator",
+    "custom/swaync"
+  ],
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 40,
+    "separate-outputs": true,
+    "tooltip": false,
+    "rewrite": {
+      "(.*) — Mozilla Firefox": "󰈹 $1",
+      "(.*)Mozilla Firefox": "󰈹 Firefox",
+      "(.*) - Visual Studio Code": "󰨞 $1",
+      "(.*)Visual Studio Code": "󰨞 Code",
+      "(.*)Spotify": "󰓇 Spotify",
+      "(.*)Discord": "󰙯 Discord"
+    }
+  },
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "urgent": ""
+    },
+    "persistent-workspaces": {
+      "*": 9
+    }
+  },
+  "cpu": {
+    "interval": 3,
+    "format": "󰍛 {usage}%",
+    "on-click": "kitty --class=float-tui -e btop"
+  },
+  "temperature": {
+    "interval": 3,
+    "format": " {temperatureC}°C",
+    "on-click": "kitty --class=float-tui -e btop"
+  },
+  "memory": {
+    "interval": 3,
+    "format": " {used:.1f}G",
+    "tooltip": true,
+    "tooltip-format": "Used:\t{used:5.2f}GiB\nFree:\t{avail:5.2f}GiB\nTotal:\t{total:5.2f}GiB",
+    "on-click": "kitty --class=float-tui -e btop"
+  },
+  "clock": {
+    "format": "{:L%a %H:%M}",
+    "tooltip": true,
+    "tooltip-format": "{:L%d %B W%V %Y}"
+  },
+  "network": {
+    "format-icons": ["󰤯","󰤟","󰤢","󰤥","󰤨"],
+    "format": "{icon}",
+    "format-wifi": "{icon} {signalStrength}%",
+    "format-ethernet": "󰀂",
+    "format-disconnected": "󰤮",
+    "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes} ⇡{bandwidthUpBytes}",
+    "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
+    "tooltip-format-disconnected": "Disconnected",
+    "interval": 3,
+    "spacing": 1,
+    "on-click": "kitty --class=float-tui -e impala"
+  },
+  "battery": {
+    "format": "{icon} {capacity}%",
+    "format-discharging": "{icon} {capacity}%",
+    "format-charging": "{icon} {capacity}%",
+    "format-plugged": "",
+    "format-icons": {
+      "charging": ["󰢜","󰂆","󰂇","󰂈","󰢝","󰂉","󰢞","󰂊","󰂋","󰂅"],
+      "default": ["󰁺","󰁻","󰁼","󰁽","󰁾","󰁿","󰂀","󰂁","󰂂","󰁹"]
+    },
+    "format-full": "󰂅",
+    "tooltip": false,
+    "interval": 3,
+    "states": {
+      "good": 80,
+      "warning": 30,
+      "critical": 10
+    }
+  },
+  "bluetooth": {
+    "max-length": 6,
+    "format": "󰂯",
+    "format-on": " on",
+    "format-disabled": "󰂲 off",
+    "format-connected": "󰂱 {num_connections}",
+    "tooltip-format": "{controller_alias}\n\nController: {status}",
+    "tooltip-format-connected": "Connected devices:\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_battery_percentage}%",
+    "on-click": "kitty --class=float-tui -e bluetui"
+  },
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "on-click": "kitty --class=float-tui -e wiremix",
+    "on-click-right": "pamixer -t",
+    "tooltip-format": "Playing at {volume}%",
+    "scroll-step": 5,
+    "format-muted": "",
+    "format-icons": {
+      "default": ["","",""]
+    }
+  },
+  "tray": {
+    "spacing": 12
+  },
+  "custom/media": {
+    "format": "{text}",
+    "escape": true,
+    "return-type": "json",
+    "max-length": 40,
+    "smooth-scrolling-threshold": 1,
+    "on-click": "playerctl play-pause",
+    "on-click-right": "playerctl stop",
+    "exec": "$HOME/.config/waybar/scripts/mediaplayer.py 2> /dev/null",
+    "tooltip": true,
+    "tooltip-format": "{text}\n\n{alt}"
+  },
+  "custom/swaync": {
+    "format": "",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client --toggle-panel",
+    "interval": 0,
+    "tooltip": false
+  },
+  "custom/spacer": {
+    "format": " ",
+    "tooltip": false
+  },
+  "custom/separator": {
+    "format": "|",
+    "tooltip": false
+  }
+}
